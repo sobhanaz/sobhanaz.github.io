@@ -149,7 +149,7 @@
   .mini .deg { font-size: 15.5px; font-weight: 600; }
   .mini .inst { color: var(--text-dim); font-size: 14px; }
   .lang-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 15px; }
-  .lang-row span:last-child { color: var(--text-dim); }
+  .lang-row span:last-child { color: var(--text-dim); white-space: nowrap; margin-left: 12px; }
 
   footer { margin-top: 76px; text-align: center; color: var(--text-dim); font-size: 13px; }
   footer a { color: var(--accent2); text-decoration: none; }
@@ -404,9 +404,11 @@ const CV_DATA = {
     { "category": "DevOps & Networking", "items": [ {"name":"Docker","level":4},{"name":"Linux / Shell","level":5},{"name":"CI/CD (GitHub Actions)","level":4},{"name":"Kubernetes","level":3},{"name":"Cisco / MikroTik / Juniper","level":3} ] },
     { "category": "Design & Strategy", "items": [ {"name":"Figma / Adobe XD","level":4},{"name":"UI / UX","level":4},{"name":"Proposal & Business Strategy","level":5},{"name":"SEO","level":4} ] }
   ],
-  "education": [ { "degree": "TODO — add degree & field", "institution": "University of Tabriz", "start": "", "end": "", "note": "Add degree, field of study and years." } ],
+  "education": [ { "degree": "BSc, Computer Engineering", "institution": "University of Tabriz", "start": "2018", "end": "2021", "note": "" } ],
   "languages": [ {"language":"Persian (Farsi)","fluency":"Native"}, {"language":"English","fluency":"C2 Proficient · EF SET 76/100"} ],
-  "certifications": [ {"name":"EF SET English — C2 (76/100)","url":"https://cert.efset.org/en/odLaRd"}, {"name":"HackerRank Software Engineer","url":"https://www.hackerrank.com/certificates/5a8991864245"} ],
+  "certifications": [ {"name":"EF SET English — C2 (76/100)","url":"https://cert.efset.org/en/odLaRd"}, {"name":"HackerRank Software Engineer","url":"https://www.hackerrank.com/certificates/5a8991864245"},
+    {"name":"Rust Programming · JetBrains Academy","url":"https://www.futurelearn.com/certificates/dqgakg6"}, {"name":"Getting Started with Rust · Linux Foundation","id":"LF-qwe7fbqni1"},
+    {"name":"Claude 101 · Anthropic","url":"https://academy.claude.com/verify/a3c3ba53d7f1232f28e855ff8aa4a442"}, {"name":"AI Fluency · Anthropic","url":"https://academy.claude.com/verify/4c408015797182ecb560a6f06e93c40b"}, {"name":"Human-agent teams · Anthropic","url":"https://academy.claude.com/verify/c827329706da80309bd0c9879976dfed"} ],
   "theme": { "accent": "#9333ea", "accent2": "#22d3ee", "mode": "dark" }
 };
 /* ===== end data ===== */
@@ -532,7 +534,7 @@ function render(cv) {
     (cv.languages || []).forEach(l => lang.appendChild(el('div', 'lang-row', '<span>'+esc(l.language)+'</span><span>'+esc(l.fluency||'')+'</span>')));
     const cert = el('div', 'card tilt mini');
     cert.appendChild(el('h3', 'mh', 'Certifications'));
-    (cv.certifications || []).forEach(c => cert.appendChild(el('div', 'lang-row', '<span>'+esc(c.name)+'</span><span><a href="'+esc(c.url)+'" target="_blank" rel="noopener">verify</a></span>')));
+    (cv.certifications || []).forEach(c => cert.appendChild(el('div', 'lang-row', '<span>'+esc(c.name)+'</span><span>'+(c.url ? '<a href="'+esc(c.url)+'" target="_blank" rel="noopener">verify</a>' : esc(c.id||''))+'</span>')));
     two.appendChild(edu); two.appendChild(lang); if ((cv.certifications||[]).length) two.appendChild(cert);
     section('Background', two);
   }
