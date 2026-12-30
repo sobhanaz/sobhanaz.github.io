@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="SorinFlow in production: GitHub Actions deploys to Kubernetes, where separate API, worker and scheduler roles share PostgreSQL and Redis.">
+<style>text{font-family:-apple-system,'Segoe UI',Inter,Helvetica,Arial,sans-serif;fill:#ECE9E2;font-size:34px;font-weight:600;text-anchor:middle}.d{fill:#9A978F;font-size:27px;font-weight:500}.b{fill:#1A1A1B;stroke:#3A3A3B;stroke-width:2}.v{fill:#1D1D1E;stroke:#ECE9E2;stroke-width:2}.l{stroke:#ECE9E2;stroke-width:3;fill:none;stroke-linecap:round}</style>
+<rect width="1200" height="630" fill="#121213"/>
+<rect class="b" x="380" y="40" width="440" height="100" rx="18"/><text x="600" y="102">GitHub Actions</text>
+<path class="l" d="M600 140v56"/><path class="l" d="M588 184l12 12 12-12"/>
+<text class="d" x="850" y="178">deploy, or roll back</text>
+<rect x="60" y="200" width="1080" height="210" rx="24" fill="none" stroke="#3A3A3B" stroke-width="2" stroke-dasharray="10 10"/>
+<text class="d" x="176" y="246">Kubernetes</text>
+<rect class="v" x="100" y="272" width="300" height="104" rx="18"/><text x="250" y="336">API</text>
+<rect class="v" x="450" y="272" width="300" height="104" rx="18"/><text x="600" y="336">Worker</text>
+<rect class="v" x="800" y="272" width="300" height="104" rx="18"/><text x="950" y="336">Scheduler</text>
+<path class="l" d="M250 376v54H950v-54M600 376v54M400 430v50M800 430v50"/>
+<rect class="b" x="220" y="480" width="360" height="104" rx="18"/><text x="400" y="544">PostgreSQL</text>
+<rect class="b" x="620" y="480" width="360" height="104" rx="18"/><text x="800" y="544">Redis queue</text>
+</svg>
