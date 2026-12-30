@@ -34,7 +34,7 @@ llm,llms,large language model,large language models,genai,generative ai>llm,ai m
 spark|airflow|snowflake|bigquery|salesforce|sap|unity|solidity,web3,blockchain|selenium|playwright|cypress
 security,secure coding,cybersecurity>secure software,passkeys,audit log|microservices,microservice,distributed systems>docker services,go services,worker and scheduler
 teach,teaching,mentor,mentoring,mentored,training,trainer>teach,trained,course|lead a team,led a team,leadership,team lead,lead teams,manage a team,managed a team,people management>led a 15-person,technical lead
-real estate,property,properties,realtor>real-estate,property data|telegram|payments,payment>payments,wallet|e-commerce,ecommerce,online store>online-store,store|startup,startups,founder,entrepreneur>founder,founded`;
+real estate,property,properties,realtor>real-estate,property data|voice,speech,spoken,transcription>voice messages,whisper|telegram|payments,payment>payments,wallet|e-commerce,ecommerce,online store>online-store,store|startup,startups,founder,entrepreneur>founder,founded`;
   const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const rx = words => new RegExp(`(?<![\\w+#.-])(?:${words.map(esc).join('|')})(?![\\w+#]|-\\w)`, 'i');
   const RULES = TERMS.split(/[|\n]/).map(line => {

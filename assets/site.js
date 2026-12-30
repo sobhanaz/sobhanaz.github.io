@@ -29,14 +29,14 @@
     if (!Ask.hasModel() && (a.rows ? a.rows.some(r => r.by === 'none') : a.by === 'none')) { box.innerHTML = `<p>${esc(T.searching)}</p>`; const w = performance.now(); await model(); waited = performance.now() - w; if (mine !== turn) return; a = work(); }
     const ms = Math.max(1, Math.round(performance.now() - t0 - waited));
     if (a.rows) {
-      const ok = a.rows.filter(r => r.status !== 'no').length, say = r => r.status === 'yes' ? T.yes : r.status === 'no' ? T.no : fill(T.part, { x: names(r.gaps) });
+      const ok = a.rows.filter(r => r.status !== 'no').length, say = r => r.status === 'yes' ? (r.by === 'meaning' ? T.close : T.yes) : r.status === 'no' ? T.no : fill(T.part, { x: names(r.gaps) });
       mark(a.rows.flatMap(r => r.hits));
       box.innerHTML = a.rows.length ? `<h3>${esc(fill(T.adHead, { a: num(ok), b: num(a.rows.length) }))}</h3><ol>${a.rows.map((r, i) => `<li><button type="button" class="ev need ${r.status}" data-row="${i}"${r.hits[0] ? '' : ' disabled'}><b dir="auto">${esc(r.text)}</b><span>${esc(say(r))}</span></button></li>`).join('')}</ol>
         <div class="row"><a class="btn" href="${mailTo('CV', a.rows.map(r => `- ${r.text}: ${say(r)}`).join('\n'))}">${esc(T.mailResult)}</a></div>` : `<h3>${esc(T.noReq)}</h3>`;
       box.querySelectorAll('[data-row]').forEach(n => n.onclick = () => { const r = a.rows[n.dataset.row]; if (r.hits[0]) { mark(r.hits); go(r.hits[0].key); } });
     } else {
       mark(a.hits); const gap = a.gaps.length ? esc(fill(T.gap, { x: names(a.gaps) })) : '';
-      box.innerHTML = a.hits.length ? `<h3>${esc(a.hits.length === 1 ? T.one : fill(T.many, { n: num(a.hits.length) }))}</h3>${gap ? `<p>${gap}</p>` : ''}<ol>${a.hits.map((l, i) => `<li><button type="button" class="ev" data-go="${l.key}"><small>${esc(l.where)}</small><span class="u hit${P.dir === 'rtl' && !/[\u0600-\u06FF]/.test(l.local) ? ' ltr' : ''}" style="--d:${i * .3}s">${esc(l.local)}</span></button></li>`).join('')}</ol><p class="by">${esc(fill(a.by === 'rules' ? T.byRules : T.byModel, { n: num(ms) }))}</p>`
+      box.innerHTML = a.hits.length ? `<h3>${esc(a.by === 'meaning' ? T.near : a.hits.length === 1 ? T.one : fill(T.many, { n: num(a.hits.length) }))}</h3>${gap ? `<p>${gap}</p>` : ''}<ol>${a.hits.map((l, i) => `<li><button type="button" class="ev" data-go="${l.key}"><small>${esc(l.where)}</small><span class="u hit${P.dir === 'rtl' && !/[\u0600-\u06FF]/.test(l.local) ? ' ltr' : ''}" style="--d:${i * .3}s">${esc(l.local)}</span></button></li>`).join('')}</ol><p class="by">${esc(fill(a.by === 'rules' ? T.byRules : T.byModel, { n: num(ms) }))}</p>`
         : `<h3>${gap || esc(T.none)}</h3><p>${esc(a.by === 'words' && T.wrongLang ? T.wrongLang : T.noGuess)}</p><div class="row"><a class="btn" href="${mailTo('CV', q)}">${esc(T.mailQ)}</a></div>`;
       box.querySelectorAll('[data-go]').forEach(n => n.onclick = () => go(n.dataset.go));
     }
