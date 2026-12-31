@@ -105,10 +105,8 @@
     e.preventDefault(); const v = n => form.elements[n].value.trim(), phone = v('phone'), digits = phone.replace(/\D/g, '').length;
     const good = v('name') && v('signature') && form.elements.agree.checked && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('email')) && /^\+?[\d\s\-().]{7,20}$/.test(phone) && digits >= 8 && digits <= 15;
     $('nda-err').hidden = !!good; if (!good) return;
-    const f = document.createElement('form'); f.action = 'https://formsubmit.co/' + P.formMail; f.method = 'POST'; f.target = 'nda_sink'; f.hidden = true;
-    const add = (k, x) => { const i = document.createElement('input'); i.type = 'hidden'; i.name = k; i.value = x; f.appendChild(i); };
-    add('_subject', 'NDA signed: ' + what); add('_captcha', 'false'); add('_template', 'table');
-    add('Proposal', what); add('Name', v('name')); add('Email', v('email')); add('Phone', phone); add('Company', v('company') || '-'); add('Signature', v('signature')); add('Agreed', 'Yes, confidentiality'); add('Date', new Date().toISOString().slice(0, 10)); add('Language', P.lang);
-    document.body.appendChild(f); f.submit(); setTimeout(() => { f.remove(); form.hidden = true; $('nda-done').hidden = false; }, 1200);
+    const text = [['Proposal', what], ['Name', v('name')], ['Email', v('email')], ['Phone', phone], ['Company', v('company') || '-'], ['Agreed', form.elements.agree.parentNode.textContent.trim()], ['Signature', v('signature')], ['Date', new Date().toISOString().slice(0, 10)]].map(x => x.join(': ')).join('\n');
+    // the visitor sends it from their own email app, so the page never says that it was sent
+    $('nda-text').value = text; $('nda-mail').href = mailTo('NDA signed: ' + what, text); form.hidden = true; $('nda-done').hidden = false; $('nda-mail').focus(); $('nda-mail').click();
   };
 })();
