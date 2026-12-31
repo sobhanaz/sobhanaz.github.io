@@ -16,6 +16,7 @@
     });
     cv.projects.forEach((p, i) => sentences(p.description).forEach((s, j) => add(`proj.${i}.${j}`, s, p.name.split(':')[0], 'work')));
     cv.projects.forEach((p, i) => add(`proj.${i}.tech`, p.tech.join(', '), p.name.split(':')[0], 'tech'));
+    (cv.courses || []).forEach((c, i) => add(`course.${i}`, `${c.name}: ${c.text}`, 'Internship courses', 'work'));
     cv.skills.forEach((s, i) => s.items.forEach((x, j) => add(`skill.${i}.${j}`, x.name, s.category, 'skill')));
     cv.education.forEach((e, i) => add(`edu.${i}`, `${e.degree}, ${e.institution}, ${e.start}-${e.end}`, 'Education', 'fact'));
     cv.languages.forEach((l, i) => add(`lang.${i}`, `${l.language}: ${l.fluency}`, 'Languages', 'fact'));
@@ -33,8 +34,8 @@ figma,prototypes,ui/ux,ux>figma|cisco|mikrotik|juniper|fortinet,fortigate>fortin
 llm,llms,large language model,large language models,genai,generative ai>llm,ai model,ai features,ai explanation|embeddings,semantic search,vector search,rag>embeddings and semantic search|prompt engineering|langchain|pytorch|tensorflow|fine-tuning,fine tuning|computer vision|ollama|claude,claude code|openai,chatgpt|ai agent,ai agents,agents,agentic>agent,agents|evals,evaluation>evaluation,evals|human in the loop,human-in-the-loop,human approval>approve,approves,approval,says yes|hallucination,hallucinations,guardrails>ai explanation,checked against
 spark|airflow|snowflake|bigquery|salesforce|sap|unity|solidity,web3,blockchain|selenium|playwright|cypress
 security,secure coding,cybersecurity>secure software,passkeys,audit log|microservices,microservice,distributed systems>docker services,go services,worker and scheduler
-teach,teaching,mentor,mentoring,mentored,training,trainer>teach,trained,course|lead a team,led a team,leadership,team lead,lead teams,manage a team,managed a team,people management>led a 15-person,technical lead
-real estate,property,properties,realtor>real-estate,property data|emergency,emergencies,disaster,disasters>emergency,disaster|voice,speech,spoken,transcription>voice messages,whisper|telegram|payments,payment>payments,wallet|e-commerce,ecommerce,online store>online-store,store|startup,startups,founder,entrepreneur>founder,founded`;
+teach,teaching,mentor,mentoring,mentored,training,trainer>teach,trained,course,internship|lead a team,led a team,leadership,team lead,lead teams,manage a team,managed a team,people management>led a 15-person,technical lead
+real estate,property,properties,realtor>real-estate,property data|seo,geo,aeo,search engine optimization,search engine optimisation>seo|internship,internships,intern,interns>internship,internships,interns|emergency,emergencies,disaster,disasters>emergency,disaster|voice,speech,spoken,transcription>voice messages,whisper|telegram|payments,payment>payments,wallet|e-commerce,ecommerce,online store>online-store,store|startup,startups,founder,entrepreneur>founder,founded`;
   const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const rx = words => new RegExp(`(?<![\\w+#.-])(?:${words.map(esc).join('|')})(?![\\w+#]|-\\w)`, 'i');
   const RULES = TERMS.split(/[|\n]/).map(line => {
