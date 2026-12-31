@@ -101,12 +101,16 @@
   const nda = $('nda'), form = $('nda-form'); let what = '';
   rail.onclick = e => { const b = e.target.closest('button'); if (!b) return; what = b.dataset.p; form.reset(); form.hidden = false; $('nda-done').hidden = true; $('nda-err').hidden = true; nda.showModal(); };
   nda.querySelectorAll('[data-close]').forEach(b => b.onclick = () => nda.close()); nda.onclick = e => { if (e.target === nda) nda.close(); };
+  nda.querySelectorAll('[data-copy]').forEach(b => { const label = b.textContent, from = $(b.dataset.copy); b.onclick = async () => {
+    try { await navigator.clipboard.writeText(from.value || from.textContent); b.textContent = P.copied; setTimeout(() => b.textContent = label, 2000); }
+    catch { from.select ? from.select() : getSelection().selectAllChildren(from); }   // copying blocked: mark the text so the visitor can copy it
+  }; });
   form.onsubmit = e => {
     e.preventDefault(); const v = n => form.elements[n].value.trim(), phone = v('phone'), digits = phone.replace(/\D/g, '').length;
     const good = v('name') && v('signature') && form.elements.agree.checked && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('email')) && /^\+?[\d\s\-().]{7,20}$/.test(phone) && digits >= 8 && digits <= 15;
     $('nda-err').hidden = !!good; if (!good) return;
     const text = [['Proposal', what], ['Name', v('name')], ['Email', v('email')], ['Phone', phone], ['Company', v('company') || '-'], ['Agreed', form.elements.agree.parentNode.textContent.trim()], ['Signature', v('signature')], ['Date', new Date().toISOString().slice(0, 10)]].map(x => x.join(': ')).join('\n');
     // the visitor sends it from their own email app, so the page never says that it was sent
-    $('nda-text').value = text; $('nda-mail').href = mailTo('NDA signed: ' + what, text); form.hidden = true; $('nda-done').hidden = false; $('nda-mail').focus(); $('nda-mail').click();
+    $('nda-text').value = text; $('nda-mail').href = mailTo('NDA signed: ' + what, text); $('nda-gmail').href = `https://mail.google.com/mail/?view=cm&fs=1&to=${P.email}&su=${encodeURIComponent('NDA signed: ' + what)}&body=${encodeURIComponent(text)}`; form.hidden = true; $('nda-done').hidden = false; $('nda-mail').focus(); $('nda-mail').click();
   };
 })();
